@@ -40,14 +40,25 @@
                                     </form>
                                     <div class="text-center">
                                         {% if nombre %}
-                                            <p class="h2 text-success">Il ne reste que {{ nombre }} d'invitations</p>
+                                            <p class="text-success mt-4">Il ne reste que {{ nombre }} d'invitations</p>
                                         {% endif %}
                                     </div>
                                     <br>
                                     <div class="text-center">
-                                        {% if message %}
-                                            <p class="h2">{{message }}</p>
+                                        {% if messages %}
+                                            {% for message in messages %}
+                                                <p class="alert alert-{{ message.tags }}">{{ message }}</p>
+                                            {% endfor %}
                                         {% endif %}
+                                        <script>
+                                            // JavaScript pour masquer les messages après 10 secondes
+                                            setTimeout(function() {
+                                                var alerts = document.querySelectorAll('.alert');
+                                                alerts.forEach(function(alert) {
+                                                    alert.style.display = 'none';
+                                                });
+                                            }, 10000);
+                                        </script>
                                         <p class="small mb-2">Pour plus d'information, contactez l'entreprise conceptrice ! <a href="mailto:contact@codegrowthalive.com,client@codegrowthalive.com">Code, Growth Alive</a></p>
                                         <p class="small">&copy;<span id="currentYear"></span> - Code, Growth Alive</p>
                                     </div>
@@ -67,4 +78,5 @@
     <script src="{% static 'js/bs-init.js' %}"></script>
     <script src="{% static 'js/theme.js' %}"></script>
 </body>
+
 </html>

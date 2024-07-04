@@ -111,7 +111,7 @@ def home(request):
             messages.error(request, 'Il y a eu une erreur dans le formulaire. Veuillez réessayer.')
 
     context = {
-        'nombre': nombre,
+        'nombre': 50-nombre,
         'form': form,
     }
 
