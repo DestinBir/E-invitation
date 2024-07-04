@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
     <link rel="stylesheet" href="{% static 'fonts/fontawesome-all.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/Stats-icons.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'img/logo.jpg' %}">
 </head>
 
 <body class="page landing-page" style="background-color:rgba(102, 159, 233, 0.79);">
@@ -28,24 +29,24 @@
                             <div class="col-lg-6 ">
                                 <div class="p-5">
                                     <div class="text-center">
-                                        <h4 class="text-dark ">LUMINOUS TCHA-TCHA !</h4>
-                                        <h5 class="text-warning mb-4"> Invitations pour la conference</h5>
+                                        <h4 class="text-dark">LUMINOUS TCHA-TCHA !</h4>
+                                        <h5 class="text-warning mb-4">Invitations pour la conférence</h5>
                                     </div>
-                                    <form class="user" method=POST>
+                                    <form class="user" method="POST">
                                         {% csrf_token %}
                                         {{ form.as_p }}
-                                        <button class="btn btn-warning d-block btn-user w-100" type="submit"></i>&nbsp;Enregistrer</button>
+                                        <button class="btn btn-warning d-block btn-user w-100" type="submit">Enregistrer</button>
                                         <hr>
                                     </form>
                                     <div class="text-center">
                                         {% if nombre %}
-                                        <p class="h2 text-success">Il ne reste que {{ nombre }} d'invitations</p>
-                                        
+                                            <p class="h2 text-success">Il ne reste que {{ nombre }} d'invitations</p>
                                         {% endif %}
+                                    </div>
                                     <br>
                                     <div class="text-center">
                                         <p class="small mb-2">Pour plus d'information, contactez l'entreprise conceptrice ! <a href="mailto:contact@codegrowthalive.com,client@codegrowthalive.com">Code, Growth Alive</a></p>
-                                        <p class="small ">&copy;<span id="currentYear"></span> - Code, Growth Alive</p>
+                                        <p class="small">&copy;<span id="currentYear"></span> - Code, Growth Alive</p>
                                     </div>
                                 </div>
                             </div>
