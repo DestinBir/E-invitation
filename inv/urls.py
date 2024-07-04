@@ -5,5 +5,5 @@ from main.views import *
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', home, name='home'),
-    path('generate-invitations-pdf/', generate_invitations_pdf, name='generate_invitations_pdf'),
+    path('generate_invitations_pdf/', generate_invitations_pdf, name='generate_invitations_pdf'),
 ]
