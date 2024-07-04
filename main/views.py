@@ -1,3 +1,4 @@
+from django.http import HttpResponse
 from django.shortcuts import render, redirect
 from .models import Invitation
 from .forms import InvitationForm
@@ -126,7 +127,7 @@ def generate_invitations_pdf(request):
     response['Content-Disposition'] = 'attachment; filename="liste_invitations.pdf"'
 
     buffer = BytesIO()
-    doc = SimpleDocTemplate(buffer, pagesize=letter)
+    doc = SimpleDocTemplate(buffer, pagesize=A4)
 
     # Contenu du PDF
     content = []
