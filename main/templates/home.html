@@ -45,6 +45,9 @@
                                     </div>
                                     <br>
                                     <div class="text-center">
+                                        {% if message %}
+                                            <p class="h2">{{message }}</p>
+                                        {% endif %}
                                         <p class="small mb-2">Pour plus d'information, contactez l'entreprise conceptrice ! <a href="mailto:contact@codegrowthalive.com,client@codegrowthalive.com">Code, Growth Alive</a></p>
                                         <p class="small">&copy;<span id="currentYear"></span> - Code, Growth Alive</p>
                                     </div>
