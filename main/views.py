@@ -8,6 +8,7 @@ def send_invitation(inv):
     pass
 
 def home(request):
+    nombre = Invitation.objects.count()
     form = InvitationForm()
     if request.method == 'POST':
         if form.is_valid():
@@ -16,4 +17,9 @@ def home(request):
     else:
         form = InvitationForm(request.POST)
         
-    return render(request, 'home.html')
+    context = {
+        'nombre': nombre,
+        'form': form,
+    }
+        
+    return render(request, 'home.html', context=context)

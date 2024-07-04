@@ -8,16 +8,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
     <title>LUMINOUS</title>
     <meta name="theme-color" content="#f8e377">
-    <meta name="description" content="Une plateforme de gestion de finances d'une église.">
     <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
     <link rel="manifest" href="{% static 'manifest.json' %}">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
     <link rel="stylesheet" href="{% static 'fonts/fontawesome-all.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/Stats-icons.css' %}">
-    <link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
 </head>
 
-<body class="page landing-page" style="background-color:rgba(225, 206, 123, 0.79);">
+<body class="page landing-page" style="background-color:rgba(102, 159, 233, 0.79);">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-9 col-lg-12 col-xl-10">
@@ -40,7 +38,10 @@
                                         <hr>
                                     </form>
                                     <div class="text-center">
-                                    <a class="small" href="{% url 'login' %}">Annuler</a><br>
+                                        {% if nombre %}
+                                        <p class="h2 text-success">Il ne reste que {{ nombre }} d'invitations</p>
+                                        
+                                        {% endif %}
                                     <br>
                                     <div class="text-center">
                                         <p class="small mb-2">Pour plus d'information, contactez l'entreprise conceptrice ! <a href="mailto:contact@codegrowthalive.com,client@codegrowthalive.com">Code, Growth Alive</a></p>
