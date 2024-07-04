@@ -1,0 +1,22 @@
+{
+    "short_name": "CHUS",
+    "name": "CHUS Pain de vie",
+    "icons": [
+      {
+        "src": "img/logo.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "img/logo.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ],
+    "start_url": "/",
+    "background_color": "#24264f",
+    "theme_color": "#f8e377",
+    "display": "fullscreen",
+    "orientation": "portrait"
+  }
+  
