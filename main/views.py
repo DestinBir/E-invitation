@@ -116,3 +116,52 @@ def home(request):
     }
 
     return render(request, 'home.html', context)
+
+def generate_invitations_pdf(request):
+    # Récupérer toutes les invitations enregistrées
+    invitations = Invitation.objects.all()
+
+    # Configuration du document PDF
+    response = HttpResponse(content_type='application/pdf')
+    response['Content-Disposition'] = 'attachment; filename="liste_invitations.pdf"'
+
+    buffer = BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=letter)
+
+    # Contenu du PDF
+    content = []
+
+    styles = getSampleStyleSheet()
+    style_title = styles['Title']
+    style_body = styles['Normal']
+
+    # En-tête du tableau
+    table_data = [['Numéro', 'Nom', 'Email']]
+
+    # Remplir les données du tableau avec les invitations
+    for index, invitation in enumerate(invitations, start=1):
+        table_data.append([index, invitation.name, invitation.email])
+
+    # Création du tableau
+    table = Table(table_data, repeatRows=1, hAlign='CENTER', colWidths=[50, 200, 200])
+    table.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, 0), colors.lightblue),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.black),
+        ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+        ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+        ('INNERGRID', (0, 0), (-1, -1), 0.25, colors.black),
+        ('BOX', (0, 0), (-1, -1), 0.25, colors.black),
+    ]))
+
+    # Ajouter le tableau au contenu du PDF
+    content.append(Paragraph('Liste des Invitations Enregistrées', style_title))
+    content.append(table)
+
+    # Construire le PDF
+    doc.build(content)
+    pdf_content = buffer.getvalue()
+    buffer.close()
+
+    # Retourner la réponse HTTP avec le contenu du PDF
+    response.write(pdf_content)
+    return response
