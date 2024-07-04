@@ -15,7 +15,7 @@ def home(request):
             form.save()
             send_invitation(form.instance)
     else:
-        form = InvitationForm(request.POST)
+        form = InvitationForm()
         
     context = {
         'nombre': nombre,

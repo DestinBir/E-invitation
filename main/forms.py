@@ -6,14 +6,10 @@ class InvitationForm(forms.ModelForm):
         model = Invitation
         fields = ['email', 'name']
         labels = {
-            'email': 'Email Address',
-            'name': 'Name'
-        }
-        help_texts = {
-            'email': 'Please enter the email address of your guest to send',
-            'name': 'Please enter the name'
+            'email': 'Adresse mail',
+            'name': 'Noms'
         }
         widgets = {
-            'email': forms.EmailInput(attrs={'class': 'form-control'}),
-            'name': forms.TextInput(attrs={'class': 'form-control'})
+            'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'luminoustchacha@ucbukavu.com'}),
+            'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Luminous Tcha-Tcha'})
         }
