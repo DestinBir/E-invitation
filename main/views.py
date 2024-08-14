@@ -17,7 +17,7 @@ from django.contrib import messages
 
 
 def send_email(subject, message, recipient_list, pdf_content):
-    email = EmailMessage(subject, message, from_email='contact@codegrowthalive.com', to=recipient_list)
+    email = EmailMessage(subject, message, from_email='user@your_mail_host', to=recipient_list)
     email.attach('invitation.pdf', pdf_content, 'application/pdf')
     email.send()
 
