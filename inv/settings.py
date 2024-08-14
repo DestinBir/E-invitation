@@ -118,9 +118,9 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'mail.codegrowthalive.com' 
-EMAIL_PORT = 465  
+EMAIL_HOST = 'your_mail.host'
+EMAIL_PORT = 456
 EMAIL_USE_TLS = False  
 EMAIL_USE_SSL = True  
-EMAIL_HOST_USER = 'contact@codegrowthalive.com' 
-EMAIL_HOST_PASSWORD = 'contactpassword' 
+EMAIL_HOST_USER = 'user@your_mail.host' 
+EMAIL_HOST_PASSWORD = 'mailpassword' 
